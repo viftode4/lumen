@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.12](https://github.com/lucid-softworks/lumen/compare/v0.1.11...v0.1.12) - 2026-12-22
+
+### Fixed
+
+- *(runtime)* resolve bun and bun:sqlite ES module imports ([#749](https://github.com/lucid-softworks/lumen/pull/749))
+- *(node)* inspect null-prototype Map, Set and ArrayBuffer via internal slots ([#699](https://github.com/lucid-softworks/lumen/pull/699))
+- *(esm)* identify dot directory imports from file URLs ([#725](https://github.com/lucid-softworks/lumen/pull/725))
+- *(vm)* expose a stable context global with accurate property membership ([#715](https://github.com/lucid-softworks/lumen/pull/715))
+- *(esm)* include failing statements and importing modules in error stacks ([#711](https://github.com/lucid-softworks/lumen/pull/711))
+
+### Performance
+
+- *(engine)* enable guarded string reductions in controlled and multi-realm execution ([#806](https://github.com/lucid-softworks/lumen/pull/806))
+- *(engine)* optimize guarded string reductions over dense arrays ([#804](https://github.com/lucid-softworks/lumen/pull/804))
+- *(engine)* specialize ARM64 property access and streamline JSON ([#803](https://github.com/lucid-softworks/lumen/pull/803))
+- *(runtime)* share the event loop and batch cancellable immediates ([#786](https://github.com/lucid-softworks/lumen/pull/786))
+
 ## [0.1.11](https://github.com/lucid-softworks/lumen/compare/v0.1.10...v0.1.11) - 2026-12-22
 
 ### Added
