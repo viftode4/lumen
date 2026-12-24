@@ -1,0 +1,10 @@
+name: winmod
+on: {push: {branches: ['prior-audit-win-check-*']}}
+jobs:
+  t:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked -p lumen-runtime --lib -- global_worker_refuses_encoded_separator_paths module_url_round_trips node_url_file_path_imports_escaped_module_names 2>&1 | Select-Object -Last 60
+        shell: pwsh
