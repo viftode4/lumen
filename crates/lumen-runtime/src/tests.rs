@@ -1310,8 +1310,14 @@ fn global_worker_refuses_encoded_separator_paths() {
     let (mut rt, out, _err) = test_runtime();
     let list = refused.iter().map(|p| format!("\"{p}\"")).collect::<Vec<_>>().join(",");
     let literal_list = literal.iter().map(|(p, _)| format!("\"{p}\"")).collect::<Vec<_>>().join(",");
+    // A Windows path needs `file:///C:/…`; `file://C:\…` is not a file URL and never starts.
+    let base = if cfg!(windows) {
+        format!("file:///{}", dir.0.to_string_lossy().replace('\\', "/"))
+    } else {
+        format!("file://{}", dir.0.to_string_lossy())
+    };
     let src = r#"
-        const base = "file://{DIR}";
+        const base = "{BASE}";
         for (const s of [{LIST}]) {
             try { new Worker(base + s, { type: "module" }); console.log("loaded"); }
             catch (e) { console.log(e.code); }
@@ -1325,7 +1331,7 @@ fn global_worker_refuses_encoded_separator_paths() {
             }));
         }
     "#
-    .replace("{DIR}", &dir.0.to_string_lossy())
+    .replace("{BASE}", &base)
     .replace("{LIST}", &list)
     .replace("{LITERAL}", &literal_list);
     rt.eval(&src).expect("worker main parses and runs to quiescence");
