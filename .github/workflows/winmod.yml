@@ -1,0 +1,10 @@
+name: winmod
+on: {push: {branches: ['prior-audit-win-fix-*']}}
+jobs:
+  t:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked -p lumen-runtime --lib
+        shell: pwsh
